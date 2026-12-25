@@ -1,0 +1,9 @@
+target/
+playground/node_modules/
+playground/dist/
+playground/playwright-report/
+playground/test-results/
+*.exe
+PlantUML_Language_Reference_Guide_es.pdf
+.DS_Store
+Thumbs.db

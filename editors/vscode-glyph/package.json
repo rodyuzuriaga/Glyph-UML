@@ -1,0 +1,39 @@
+{
+  "name": "glyph-uml",
+  "displayName": "GlyphUML Language Support",
+  "description": "Syntax highlighting, bracket matching, and snippets for the GlyphUML (.glyph) UML 2.5 and DB ER diagram language.",
+  "version": "0.2.0",
+  "publisher": "rodyuzuriaga",
+  "author": {
+    "name": "Rody Uzuriaga Aviles"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "glyph",
+        "aliases": [
+          "GlyphUML",
+          "glyph"
+        ],
+        "extensions": [
+          ".glyph"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "glyph",
+        "scopeName": "source.glyph",
+        "path": "./syntaxes/glyph.tmLanguage.json"
+      }
+    ]
+  }
+}

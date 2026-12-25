@@ -1,0 +1,15 @@
+theme ink
+direction right
+routing ortho
+frame "sd DI RegistrarOrden"
+
+actor cliente: ": AS_Cliente"
+boundary interfaz: ": Interfaz_RegistrarOrden"
+control ctrl: ": C_RegistrarOrden"
+entity orden: ": ES_OrdenDeCompra"
+entity detalle: ": ES_DetalleOrden"
+
+cliente -- interfaz
+interfaz -- ctrl
+ctrl -- orden
+ctrl -- detalle

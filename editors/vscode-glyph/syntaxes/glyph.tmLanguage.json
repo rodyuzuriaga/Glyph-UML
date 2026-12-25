@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "GlyphUML",
+  "scopeName": "source.glyph",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#operators" },
+    { "include": "#badges" },
+    { "include": "#types" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.glyph", "match": "//.*$" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.glyph", "match": "\"([^\"\\\\]|\\\\.)*\"" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.glyph",
+          "match": "\\b(mode|theme|direction|routing|title|frame|autonumber|activate|deactivate|alt|else|opt|loop|end|group)\\b"
+        },
+        {
+          "name": "storage.type.glyph",
+          "match": "\\b(class|table|actor|boundary|control|entity|package|usecase|component|node|note|state|start|participant|database)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.glyph",
+          "match": "(\\|\\|--o\\{|\\}\\|--\\|\\||\\|\\|--\\|\\||\\}o--o\\{|--\\|>|<->|-->|\\*->|o->|->|--)"
+        }
+      ]
+    },
+    "badges": {
+      "patterns": [
+        { "name": "constant.language.badge.glyph", "match": "\\[(pk|fk|uk)\\]" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.glyph",
+          "match": "\\b(UUID|Int|Integer|BigInt|String|VARCHAR|Decimal|NUMERIC|Float|Boolean|Date|DateTime|TIMESTAMPTZ|JSONB|void)\\b"
+        }
+      ]
+    }
+  }
+}

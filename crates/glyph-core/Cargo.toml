@@ -1,0 +1,8 @@
+[package]
+name = "glyph-core"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-dependency Rust compiler, layout engine, and SVG renderer for the GlyphUML diagram language."
+license = "MIT"
+
+[dependencies]

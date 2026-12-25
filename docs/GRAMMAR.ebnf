@@ -1,0 +1,54 @@
+(* GlyphUML Formal Grammar Specification (ISO/IEC 14977 EBNF) *)
+(* Version 1.0 - Author: Rody Uzuriaga Aviles *)
+
+document        = { statement | newline } ;
+
+statement       = directive
+                | typed_node
+                | schema_block
+                | group_block
+                | sequence_ctrl
+                | edge_stmt
+                | mindmap_node
+                | comment ;
+
+directive       = "mode" , ( "flow" | "sequence" | "schema" | "mindmap" | "wbs"
+                           | "activity" | "state" | "gantt" | "timing" | "wireframe" )
+                | "theme" , ( "academic" | "obsidian" | "swiss" | "blueprint" | "nord" | "sand" | "ink" )
+                | "direction" , ( "right" | "down" )
+                | "routing" , ( "ortho" | "curved" )
+                | "title" , string
+                | "frame" , string
+                | "autonumber"
+                | "!define" , ident , text_line ;
+
+typed_node      = node_kind , ident , [ ":" , ( string | ident ) ] , [ attr_block ] ;
+node_kind       = "actor" | "boundary" | "control" | "entity" | "package"
+                | "usecase" | "component" | "node" | "note" | "state"
+                | "start" | "end" | "participant" | "database" ;
+
+schema_block    = ( "class" | "table" ) , ident , [ attr_block ] , "{" , { schema_member } , "}" ;
+schema_member   = field_decl | method_decl ;
+field_decl      = [ visibility ] , ident , ":" , type_expr , [ attr_block ] ;
+method_decl     = [ visibility ] , ident , "(" , [ param_list ] , ")" , [ ":" , type_expr ] ;
+visibility      = "+" | "-" | "#" | "~" ;
+
+group_block     = "group" , ( string | ident ) , [ string ] , "{" , { statement } , "}" ;
+
+sequence_ctrl   = "activate" , ident
+                | "deactivate" , ident
+                | ( "alt" | "else" | "opt" | "loop" ) , ( string | ident )
+                | "end" ;
+
+edge_stmt       = ident , arrow_op , ident , [ ":" , ( string | ident ) ] , [ attr_block ] ;
+arrow_op        = "->" | "-->" | "<->" | "--|>" | "*->" | "o->" | "--"
+                | "||--o{" | "}|--||" | "||--||" | "}o--o{" ;
+
+mindmap_node    = { " " } , "*" , { "*" } , " " , ( string | text_line ) ;
+
+attr_block      = "[" , attr_item , { "," , attr_item } , "]" ;
+attr_item       = ident , [ "=" , ( string | ident ) ] ;
+
+ident           = ( letter | "_" ) , { letter | digit | "_" | "-" } ;
+string          = '"' , { character - '"' | '\"' } , '"' ;
+comment         = "//" , { character - newline } ;
