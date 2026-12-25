@@ -1,0 +1,8 @@
+target/
+playground/node_modules/
+playground/dist/
+playground/playwright-report/
+playground/test-results/
+*.exe
+.DS_Store
+Thumbs.db
