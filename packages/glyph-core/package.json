@@ -1,0 +1,26 @@
+{
+  "name": "@glyph-uml/core",
+  "version": "0.2.0",
+  "description": "Zero-dependency GlyphUML (.glyph) compiler, StarUML .mdj importer, and bidirectional SQL DDL / ER builder SDK.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "author": "Rody Uzuriaga Aviles",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rodyuzuriaga/Glyph-UML.git",
+    "directory": "packages/glyph-core"
+  },
+  "keywords": [
+    "uml",
+    "diagram",
+    "dsl",
+    "compiler",
+    "erd",
+    "sql",
+    "staruml",
+    "svg",
+    "glyph"
+  ]
+}

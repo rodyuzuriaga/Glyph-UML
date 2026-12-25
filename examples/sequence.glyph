@@ -1,0 +1,16 @@
+mode sequence
+theme obsidian
+title "OAuth2 PKCE Handshake"
+
+client: "Web Client"
+gw: "API Gateway"
+idp: "Identity Provider"
+db: "Session Store"
+
+client -> gw : "GET /authorize + PKCE"
+gw -> idp : "Forward challenge"
+idp -> idp : "Verify credentials"
+idp --> gw : "Authorization code"
+gw -> db : "Persist session"
+db --> gw : "Session ID"
+gw --> client : "Signed JWT + Cookie"

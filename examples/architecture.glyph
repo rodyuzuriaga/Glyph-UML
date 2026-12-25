@@ -1,0 +1,26 @@
+theme obsidian
+direction right
+title "Distributed Event Pipeline"
+
+group "Edge Layer" {
+  client: "Client App" [shape=rounded]
+  gateway: "API Gateway"
+}
+
+group "Compute" {
+  auth: "Auth Service"
+  ingest: "Ingest Worker"
+  queue: "Event Bus" [shape=pill]
+}
+
+group "Storage" {
+  pg: "Postgres Primary" [shape=cylinder]
+  olap: "Columnar Store" [shape=cylinder]
+}
+
+client -> gateway : "HTTPS / TLS 1.3"
+gateway -> auth : "Verify JWT"
+gateway -> ingest : "gRPC"
+ingest -> queue : "Publish"
+queue -> pg : "Ledger Write"
+queue -> olap : "Batch Sink" [style=dashed]

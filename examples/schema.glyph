@@ -1,0 +1,32 @@
+mode schema
+theme obsidian
+title "Order Ledger Domain Model"
+
+class Order {
+  +id: UUID [pk]
+  +customer_id: UUID [fk]
+  +status: OrderStatus
+  +created_at: Timestamp
+  +total(): Money
+  +commit(): Result
+}
+
+class LineItem {
+  +sku: String
+  +quantity: u32
+  +unit_price: Money
+}
+
+class PaymentGateway [stereotype=interface] {
+  +charge(amount: Money): Receipt
+  +refund(id: UUID): void
+}
+
+class StripeAdapter {
+  -api_key: Secret
+  +charge(amount: Money): Receipt
+}
+
+Order *-> LineItem : "1..*"
+Order -> PaymentGateway : "settles via"
+StripeAdapter --|> PaymentGateway : "implements"
